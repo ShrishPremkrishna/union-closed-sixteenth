@@ -1,0 +1,616 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,hmargin=0.95in,vmargin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Union-closed families of density at least one sixteenth},pdfauthor={Shrish Premkrishna}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\W}{\mathcal W}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\title{Union-closed families of density at least one sixteenth}
+\author{Shrish Premkrishna}
+\date{December 22, 2026}
+\thanks{The paper (PDF and \LaTeX{} source) is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+The accompanying programs, certificates and Lean files are under the MIT license.}
+\begin{document}
+\begin{abstract}
+Let $\F$ be a nonempty finite union-closed family in which every point lies in at most half of the sets, and suppose that $\F$ contains at least $2^n/16$ sets, where $n$ is the number of points.
+We prove that $\F$ consists of all unions of some disjoint nonempty blocks.
+At density exactly $1/16$ these are the block families in which the number of points exceeds the number of blocks by four.
+In particular Frankl's union-closed conjecture holds for families of density at least $1/16$.
+The proof refines the method by which richcfno1 proved the conjecture at density $1/10$. The new ingredient is an edge inequality on the cube with a separate weight for each fibre size. The weights are given by rational certificates, which a short program verifies in exact arithmetic. The theorem and its corollaries, including the certificates, have been proved in Lean.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{intro}
+
+A finite family $\F$ of finite sets is \emph{union-closed} if $A\cup B\in\F$ for all $A,B\in\F$.
+Frankl's conjecture says that if such a family has a nonempty member, then some point lies in at least half of its members.
+We consider families $\F\subseteq2^E$ that fill a fixed fraction of the cube $2^E$. That fraction $|\F|/2^{|E|}$ is the \emph{density} of $\F$.
+
+A \emph{block family} on $E$ consists of all unions of members of a collection of disjoint nonempty subsets of $E$, called its blocks. The empty union is included, and the collection may be empty. Points outside the blocks are unused. In a block family every point of a block lies in exactly half of the members, so no point lies in more than half.
+
+\begin{thm}\label{main}
+Let $\F\subseteq2^E$ be a nonempty union-closed family in which every point lies in at most half of the members. Let $n$ be the number of distinct nonempty subfamilies among $\{A\in\F:x\in A\}$, $x\in E$. If
+\[
+ |\F|\ge 2^n/16,
+\]
+then $\F$ is a block family.
+\end{thm}
+
+Since $n\le|E|$, the hypothesis holds whenever $\F$ has density at least $1/16$. Counting $n$ instead of $|E|$ means that unused points and repeated points cost nothing.
+A block family with $k$ blocks has $2^k$ members, so its density is $2^{-(|E|-k)}$. We call $|E|-k$ its \emph{defect}. Equivalently, the defect is the number of unused points plus the sum over all blocks of the block size minus one. This gives the equality cases.
+
+\begin{cor}\label{equality}
+The nonempty union-closed families on $E$ of density at least $1/16$ in which no point lies in more than half of the members are exactly the block families of defect at most $4$. Those of density exactly $1/16$ are the block families of defect $4$.
+\end{cor}
+
+Up to relabelling, a block family of defect $4$ is given by its number $u\le4$ of unused points and a partition of $4-u$, whose parts are the sizes minus one of the blocks with at least two points. There are $5+3+2+1+1=12$ types, all of which occur once $|E|\ge8$.
+
+\begin{cor}\label{frankl}
+A union-closed family of density at least $1/16$ with a nonempty member has a point in at least half of its members. If the subfamilies $\{A\in\F:x\in A\}$ are nonempty and distinct for distinct $x\in E$, and $\F\ne2^E$, then some point lies in strictly more than half.
+\end{cor}
+
+\begin{proof}
+If every point lay in fewer than half of the members, Theorem~\ref{main} would give a block family with at least one block, whose points lie in exactly half. Under the second hypothesis, if no point lay in more than half, $\F$ would be a block family without unused points or blocks of size at least two, that is, $2^E$.
+\end{proof}
+
+The second statement is Poonen's strict form of the conjecture \cite{Poonen} in this range of densities. See also \cite[Conjecture~14]{BS}.
+
+\subsection*{Why density thresholds matter}
+Every family has some positive density, so the statement of Corollary~\ref{frankl} at every fixed density $\delta>0$ is the full conjecture. It would even be enough to prove it for each $\delta$ when $|E|$ is large in terms of $\delta$. Indeed let $\F$ be a counterexample on $r$ points and $\G$ the family of its nonempty members. Each point lies in fewer than $|\F|/2$ members of $\F$, and $|\F|\le|\G|+1$, so it lies in at most $|\G|/2$ members of $\G$. Add $m$ new points, combine each member of $\G$ with every subset of them, and adjoin the empty set. The result is union-closed with $2^m|\G|+1$ members, and each point lies in at most $2^m|\G|/2$ of them, fewer than half. As $m$ grows the density tends to $|\G|/2^r>0$. So a proof along these lines must reach every fixed density. We reach one more level of the block densities $1,1/2,1/4,\dots$, and nothing here suggests that the present estimates extend to $1/32$.
+
+\subsection*{Earlier work and credit}
+Balla, Bollob\'as and Eccles \cite{BBE} proved the conjecture at density $2/3$, Eccles \cite{Eccles} at $2/3-1/104$, Karpas \cite{Karpas} at density $1/2-\eps$ for some small constant $\eps>0$, Wan \cite{Wan} at $25/64$ and Long \cite{Long} at $17/48$. On the day of this version Bai \cite{Bai} announced $83/384$, together with a local version and a proof in Lean. The lowest threshold we know of with a complete public proof is $1/10$, due to richcfno1 \cite{tenth} and proved in Lean. A supplement to \cite{tenth} reports $39/400$ by a computation that is partly outside Lean.
+
+A different line of work bounds the frequency of the best point for all families, with no condition on the density. Gilmer \cite{Gilmer} gave the first constant bound. The largest bounds we know of on 22 December 2026 are slightly above $0.4043$. They are $701604297/1735355000=0.40430015\ldots$ by Dumitru \cite{Dumitru} and $280985693/694992590=0.40430027\ldots$ by Wang \cite{Wang}. Both are computer-assisted and build on the work of Shao and Zhou \cite{ShaoZhou}, who obtained $0.40420058\ldots$. Wang also uses ideas of Long, whose preprint \cite{LongTwo} has $0.40168\ldots$ and who has since reported $0.40420516\ldots$ in a research note cited in \cite{Wang}. Our theorem says nothing about sparse families.
+
+Many of these results appear in recent preprints and research notes that have not been refereed. We do not rely on their statements.
+
+The method is that of richcfno1. The following steps come from \cite{tenth}, which builds on \cite{root}.
+\begin{itemize}
+\item Every set of points contains one whose link has a small upward closure. The proof smooths a weight function and counts the sets that generate a given member.
+\item Each member spreads its mass over the sets in which it is the largest member.
+\item Points with small links are deleted one after another, and the first of them is omitted from the final count. The write-up \cite{tenth} says that this step builds on parallel notes of the same project.
+\end{itemize}
+The bounds for the edge profile at thirds are Long's \cite[pp.~4--5]{Long}. What we add is the following. The transfer inequality (Proposition~\ref{transfer}) has a price for each fibre size and is used at a link of minimum size, with both sections of the family supplying witnesses. The half-frequency hypothesis is used again on each remaining set of points after several deletions (Lemma~\ref{cut}). Finally, frequency exactly one half is allowed throughout, which leads to the classification. The proof below is self-contained apart from the classical edge-isoperimetric theorem in the cube.
+
+\subsection*{Outline}
+Sections~\ref{cube} and~\ref{sectransfer} prove the transfer inequality. Section~\ref{layer} turns it into three numerical estimates for a single layer, where the certificates enter. Sections~\ref{reduction} and~\ref{order} reduce Theorem~\ref{main} to a family without small members and choose the order of deletion. Section~\ref{sum} adds the layers, and Section~\ref{finish} compares the total with $1/16$. Section~\ref{remarks} describes the checker and the formal proof, and records where each hypothesis is used.
+
+\section{Notation and cube estimates}\label{cube}
+
+For a finite set $L$ we use uniform measure $\mu$ on $2^L$. We write $X+i=X\cup\{i\}$ and $X-i=X\setminus\{i\}$. An \emph{upset} is closed under taking supersets in the cube and a \emph{downset} under taking subsets. The upset generated by $\B$ is $\up\B$.
+For $\W\subseteq2^L$ let $|\partial\W|$ be the number of cube edges $\{X,X+i\}$ with exactly one end in $\W$, and define the \emph{score}
+\[
+ S(\W)=\sum_{X\in\W}(2|X|-|L|)=\sum_{i\in L}\bigl(|\{X\in\W:i\in X\}|-|\{X\in\W:i\notin X\}|\bigr).
+\]
+If $\W$ is an upset, pairing the ends of each edge gives
+\begin{equation}\label{upscore}
+ S(\W)=|\partial\W| .
+\end{equation}
+
+By the edge-isoperimetric theorem of Harper and Hart \cite{Harper,Hart}, among the $m$-subsets of $2^L$ the first $m$ sets in binary order have the fewest boundary edges and the most internal edges. Let $Q(x)$ be the least value of $|\partial\W|/2^{|L|}$ at density $x$. The complement of an initial segment is an initial segment after exchanging presence and absence of every point. An initial segment of density $x\le1/2$ lies in the half cube of sets omitting the last point, and it is an initial segment there. Each of its members has exactly one neighbour outside the half cube. Hence, for dyadic $x$,
+\begin{equation}\label{profile}
+ Q(0)=0,\qquad Q(1-x)=Q(x),\qquad Q(x)=x+\tfrac12Q(2x)\quad(x\le\tfrac12).
+\end{equation}
+Here $Q(2x)$ refers to a cube with one point fewer. By induction on $|L|$, the relations \eqref{profile} determine $Q$ and show that $Q(x)$ does not depend on $|L|$.
+The largest number of internal edges of an $m$-set is the number of digits $1$ in the binary expansions of $0,\dots,m-1$. Write $\theta_m$ for twice this number divided by $m$. Then
+\begin{equation}\label{theta}
+ \theta_m\le m-1,\qquad \theta_m\le\log_2m,\qquad \theta_m=\log_2 m\ \text{ if $m$ is a power of two}.
+\end{equation}
+The first bound holds in any graph. For the second, split $m\ge2$ sets by a point into two nonempty classes of sizes $k\le m-k$, with at most $k$ edges between them. By induction the number of internal edges is at most
+\[
+ \tfrac12k\log_2k+\tfrac12(m-k)\log_2(m-k)+k\le\tfrac12m\log_2m,
+\]
+since the binary entropy of $k/m\le\frac12$ is at least $2k/m$ by concavity. A subcube gives equality.
+
+\begin{lem}\label{thirds}
+For dyadic $x$ we have $Q(x)\ge x$ if $x\le2/3$, $Q(x)\ge2x$ if $x\le1/3$, and $Q(x)\ge2(1-x)$ if $x\ge2/3$. Moreover, for an integer $D\ge1$ and $0\le x\le1/3$ let
+\begin{equation}\label{fD}
+ f_D(x)=
+ \begin{cases}
+ Dx, & x\le\frac1{3\cdot2^D},\\[2pt]
+ kx+\max\bigl(0,\,2^{-k-1}-2x\bigr), & \frac1{6\cdot2^k}\le x\le\frac1{3\cdot2^k},\quad 0\le k<D.
+ \end{cases}
+\end{equation}
+Then $Q(x)\ge2x+f_D(x)$ for dyadic $x\le1/3$. The function $f_D$ is continuous, and $f_D(x)/x$ is nonincreasing on $(0,1/3]$.
+\end{lem}
+
+\begin{proof}
+The first two bounds are proved together by induction on the denominator of $x$, starting at $x\in\{0,1\}$. If $x\le1/3$, then $2x\le2/3$ and \eqref{profile} gives $Q(x)\ge x+x$. If $x\le1/2$ then $Q(x)\ge x$. If $1/2<x\le2/3$, then
+\[
+ Q(x)=Q(1-x)=1-x+\tfrac12Q(2x-1)\ge1-x+(2x-1)=x,
+\]
+since $2x-1\le1/3$. The third bound is the second at $1-x$.
+
+For $1/6\le y\le1/3$ we have $1-2y\le2/3$, so $Q(y)=y+\frac12Q(1-2y)\ge\frac12$. Now apply the recursion $k$ times. If $\frac1{6\cdot2^k}\le x\le\frac1{3\cdot2^k}$, then with $y=2^kx$
+\[
+ Q(x)=kx+2^{-k}Q(y)\ge kx+2^{-k}\max(2y,\tfrac12)=2x+kx+\max(0,2^{-k-1}-2x).
+\]
+If $x\le\frac1{3\cdot2^D}$, then $D$ steps and $Q(y)\ge2y$ give $Q(x)\ge Dx+2x$.
+At $x=\frac1{3\cdot2^k}$ with $1\le k\le D$ the formulas on both sides give $kx$. On each interval $f_D(x)/x$ is constant or has the form $k-2+2^{-k-1}/x$ and then $k$, so it is nonincreasing.
+\end{proof}
+
+\section{The transfer inequality}\label{sectransfer}
+
+\subsection*{Links}
+For $\Hh\subseteq2^L$ and $j\in L$ define the \emph{upward link}
+\[
+ \Gamma_j(\Hh)=\{X\subseteq L-j:\ j\in Y\subseteq X+j\text{ for some }Y\in\Hh\},
+\]
+an upset in $2^{L-j}$. Its measure $\mu(\Gamma_j(\Hh))$ is always taken in $2^{L-j}$, also when it is compared with the measure of a family in $2^L$. We say that $\Hh$ has \emph{link constant} $\lambda$ if for every $j\in L$ each downset $\W\subseteq2^{L-j}$ disjoint from $\Gamma_j(\Hh)$ satisfies $|\partial\W|\ge\lambda|\W|$, with the boundary taken in $2^{L-j}$.
+
+\begin{lem}\label{links}
+Suppose $\mu(\Gamma_j(\Hh))\ge v$ for every $j\in L$. If $v\ge1/3$, then $\Hh$ has link constant $1$. If $0\le v<1/3$, it has link constant $\lambda=2v/(1-v)<1$.
+\end{lem}
+
+\begin{proof}
+The downset $\W$ has density $x\le1-v$. If $x\le2/3$, then $|\partial\W|\ge|\W|$ by Lemma~\ref{thirds}. This covers $v\ge1/3$. If $x>2/3$, the ratio is at least $2(1-x)/x\ge2v/(1-v)$.
+\end{proof}
+
+\begin{lem}\label{smooth}
+Let $w\ge0$ be a function on $2^K$ which vanishes on an upset $\Gamma$. Suppose $|\partial\W|\ge\lambda|\W|$ for every downset $\W$ disjoint from $\Gamma$. Then, with sums over $X\subseteq K$ and over cube edges,
+\[
+ \sum_{\{X,X+i\}}\bigl(w(X)-w(X+i)\bigr)_+\ \ge\ \lambda\sum_Xw(X).
+\]
+\end{lem}
+
+\begin{proof}
+If $w$ is decreasing, its sets $\{w>t\}$ with $t\ge0$ are downsets disjoint from $\Gamma$. Integrating their boundary bounds over $t$ gives the claim.
+
+In general, treat the directions one at a time. In direction $i$ replace each pair $(\alpha,\beta)=(w(X),w(X+i))$ by its average at both ends if $\alpha<\beta$, and keep it otherwise. That is, apply
+\[
+ \psi(\alpha,\beta)=\bigl(\max(\alpha,\tfrac{\alpha+\beta}2),\ \min(\beta,\tfrac{\alpha+\beta}2)\bigr).
+\]
+The map $\psi$ preserves sums and is monotone in each coordinate. New positive values arise only at the lower end of an edge whose upper end had a positive value, so the function still vanishes on $\Gamma$. Falls in direction $i$ do not change. In another direction, let $\xi,\eta$ be the pairs at the lower and upper ends. With coordinatewise maximum $\xi\vee\eta$,
+\[
+ \sum_\nu\bigl(\psi(\xi)_\nu-\psi(\eta)_\nu\bigr)_+\le\sum_\nu\bigl(\psi(\xi\vee\eta)_\nu-\psi(\eta)_\nu\bigr)=\sum_\nu\bigl((\xi\vee\eta)_\nu-\eta_\nu\bigr)=\sum_\nu(\xi_\nu-\eta_\nu)_+ ,
+\]
+where $\nu$ runs over the two entries of a pair. So the sum of falls does not increase. Monotonicity of $\psi$ also shows that directions in which the function already decreases keep this property. After all directions the function is decreasing, its sum is unchanged, and the first case applies.
+\end{proof}
+
+\subsection*{Cores and fibres}
+Let $\B\subseteq2^L$ be union-closed, $N=2^{|L|}$. For $y\in\up\B$ let the \emph{core} $I(y)$ be the largest member of $\B$ contained in $y$. It exists by union closure. For $X\in\B$ put
+\[
+ \Delta_X=\{Z\subseteq L\setminus X:I(X\cup Z)=X\},\quad M_X=|\Delta_X|,\quad e_X=\sum_{Z\in\Delta_X}|Z|,\quad M(y)=M_{I(y)}.
+\]
+The sets with core $X$ are the $X\cup Z$ with $Z\in\Delta_X$. We call them the fibre of $X$. Each $\Delta_X$ is a downset, so $e_X$ is its number of internal edges. If $X\subseteq Y$ are in $\B$, then $\Delta_Y\subseteq\Delta_X$. Indeed for $Z\in\Delta_Y$ a member of $\B$ inside $X\cup Z$ lies in $Y$, hence in $(X\cup Z)\cap Y=X$. Therefore $M(y)$ does not increase as $y$ grows inside $\up\B$, and the sets $U_j=\{y\in\up\B:M(y)\le j\}$ are upsets. Put
+\[
+ \beta_j=|\partial U_j|/N,\qquad \eta_m=\frac1N\sum_{X\in\B,\,M_X=m}\frac{2e_X}m .
+\]
+
+\subsection*{Prices}
+Let $t_1,t_2,\ldots\in[0,1]$ and $P_m=\sum_{j\ge m}t_j/(j(j+1))$. Let $g_m,h_m$ $(m\ge1)$ satisfy
+\begin{gather}
+ g_m\ge0,\qquad 0\le h_m\le1,\qquad h_m/m\ \text{ is nonincreasing},\label{signs}\\
+ g_m\Bigl(\frac1l-\frac1m\Bigr)\le P_l-P_m\qquad(1\le l<m),\label{adjacent}\\
+ 2dh_m\le m(P_l-P_m)+\eps g_m\qquad\bigl(d\ge1,\ \eps\in\{0,1\},\ m\ge(2^d+1-\eps)l\bigr).\label{residual}
+\end{gather}
+No monotonicity of the $t_j$ is assumed. The proof uses only the existence of some $g_m,h_m$ with these properties.
+
+\begin{prop}[Weighted transfer]\label{transfer}
+Let $\B\subseteq2^L$ be union-closed. Let $\Hh\subseteq2^L$ have link constant $\lambda\ge0$ and satisfy $X\cup Y\in\B$ for all $X\in\B$, $Y\in\Hh$. If \eqref{signs}--\eqref{residual} hold, then
+\begin{equation}\label{main-transfer}
+ \lambda\sum_{m\ge1}h_m\eta_m\ \le\ \sum_{j\ge1}\frac{t_j\beta_j}{j(j+1)} .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+For $j\in L$ define $w_j$ on $2^{L-j}$ as follows. If $y=X+j\in\up\B$ and $j\notin I(y)$, let $w_j(X)=h_{M(y)}/M(y)$. Otherwise let $w_j(X)=0$. If $X\in\Gamma_j(\Hh)$, there is $Y\in\Hh$ with $j\in Y\subseteq y$. When $y\in\up\B$, the set $I(y)\cup Y\in\B$ lies in $y$, so $j\in I(y)$. Thus $w_j$ vanishes on $\Gamma_j(\Hh)$. The total mass of all $w_j$ is
+\[
+ \sum_{y\in\up\B}|y\setminus I(y)|\frac{h_{M(y)}}{M(y)}=\sum_{X\in\B}\frac{h_{M_X}e_X}{M_X}=\frac N2\sum_mh_m\eta_m .
+\]
+Let $\Phi$ be the sum of all falls of all the $w_j$ along edges. Lemma~\ref{smooth} gives
+\begin{equation}\label{mass}
+ \lambda N\sum_mh_m\eta_m\le2\Phi .
+\end{equation}
+
+\emph{Falls on one edge.} An edge of $2^{L-j}$ in direction $i$ corresponds to an edge $y\to y+i$ of $2^L$ with $j\in y$, $i\notin y$. If $y\notin\up\B$ there is no fall. Otherwise let $X=I(y)\subseteq Y=I(y+i)$, $m=M_X$, $l=M_Y\le m$. If $j\in y\setminus Y$, the weight changes from $h_m/m$ to $h_l/l\ge h_m/m$, which is not a fall. This is the only use of the last condition in \eqref{signs}. If $j\in y\cap Y\setminus X$, the weight falls from $h_m/m$ to $0$. If $j\in X$, it is zero before. Thus the falls on this edge, summed over $j$, equal $dh_m/m$ where $d=|Y\setminus(X+i)|$. We claim
+\begin{equation}\label{edge}
+ \frac{2dh_m}m\ \le\ P_l-P_m+g_m\left(\frac{\ind[X+i\in\B]}m-\frac{\ind[i\in Y,\ Y-i\in\B]}l\right).
+\end{equation}
+
+\emph{Case 1:} $i\notin Y$. Then $Y\subseteq y$, so $Y=X$, $l=m$, $d=0$. Also $X+i\notin\B$, since otherwise $X+i\subseteq Y$. Both sides are zero.
+
+\emph{Case 2:} $i\in Y$ and $Y-i\in\B$. Then $Y-i\subseteq y$, so $Y-i=X$ and $d=0$. Both indicators are one, and \eqref{edge} is \eqref{adjacent}, or trivial if $l=m$.
+
+\emph{Case 3:} $i\in Y$ and $Y-i\notin\B$. Then $Y\ne X+i$, so $d\ge1$. Let $\eps=\ind[X+i\in\B]$. We show $m\ge(2^d+1-\eps)l$, so that \eqref{edge} follows from \eqref{residual}. Let $Z\in\Delta_Y$ and $R\subseteq Y\setminus(X+i)$. A member of $\B$ inside $X\cup Z\cup R$ lies in $Y\cup Z$, hence in $Y$. It does not contain $i$, so it lies in $Y-i\subseteq y$, hence in $X$. Thus $Z\cup R\in\Delta_X$. If $X+i\notin\B$, then also $Z+i\in\Delta_X$. Indeed a member $A$ of $\B$ inside $X\cup Z+i$ again lies in $Y$, hence in $X+i$. If $i\in A$, then $A\cup X=X+i$ would be in $\B$. So $A\subseteq X$. All these $(2^d+1-\eps)l$ members of $\Delta_X$ are distinct, because $Z$ and the part inside $Y$ can be read off.
+
+\emph{Summation.} Sum \eqref{edge} over all $y\in\up\B$ and $i\notin y$. The left sides add up to $2\Phi$. The first indicator contributes, for each pair $X,X+i\in\B$, the amount $g_{M_X}/M_X$ for each of the $M_X$ sets $y$ with core $X$, none of which contains $i$. The total is $g_{M_X}$. The second contributes for the same pair $g_{M_X}/M_{X+i}$ for each of the $M_{X+i}$ sets $y+i$ with core $X+i$. Each of them contains $i$, and deleting $i$ leaves core $X$ by Case~2. The total is again $g_{M_X}$, so the indicators cancel.
+
+Finally let $\pi(y)=P_{M(y)}$ on $\up\B$ and $\pi=0$ elsewhere. Then $\pi=\sum_jt_j\ind_{U_j}/(j(j+1))$. Edges entering $\up\B$ have nonnegative increments of $\pi$, and an upset $U_j$ contributes one for each boundary edge. So the sum of $P_l-P_m$ over the edges inside $\up\B$ is at most $N\sum_jt_j\beta_j/(j(j+1))$. Together with \eqref{mass} this proves \eqref{main-transfer}.
+\end{proof}
+
+If \eqref{edge} is strict on some edge with $y\in\up\B$, then \eqref{main-transfer} is strict.
+
+The simplest prices are $t_j=1$ for all $j$. Then $P_m=1/m$, and $g_m=h_m=1$ is allowed. Indeed \eqref{adjacent} is an equality, and \eqref{residual} reads $2d+1-\eps\le m/l$, which follows from $2d\le2^d$.
+
+\begin{lem}[Redistribution]\label{redistribution}
+For union-closed $\B\subseteq2^L$ we have
+\begin{equation}\label{identity}
+ \frac{S(\B)}N=\sum_{j\ge1}\frac{\beta_j}{j(j+1)}-\sum_{m\ge1}\eta_m,
+ \qquad \sum_{m\ge1}\eta_m\le\tfrac12\mu(\up\B).
+\end{equation}
+If $\Hh$ is as in Proposition~\ref{transfer} with $\lambda\le1$, then $S(\B)/N\ge-\frac{1-\lambda}2\mu(\up\B)$. If $\lambda=1$ and \eqref{edge} with $t_j=g_m=h_m=1$ is strict on some edge with $y\in\up\B$, then $S(\B)>0$.
+\end{lem}
+
+\begin{proof}
+Compute $\sum_{y\in\up\B}(2|y|-|L|)/M(y)$ in two ways. The fibre of $X$ contributes $2|X|-|L|+2e_X/M_X$, so the sum is $S(\B)+N\sum_m\eta_m$. On the other hand $1/M(y)=\sum_{j\ge1}\ind_{U_j}(y)/(j(j+1))$, and $U_j$ has score $|\partial U_j|$ by \eqref{upscore}. This proves the identity. A bipartite graph on $M$ vertices has at most $M^2/4$ edges, so $2e_X/M_X\le M_X/2$, and the fibres partition $\up\B$. The remaining claims follow from \eqref{main-transfer} with the simplest prices.
+\end{proof}
+
+\section{Estimates for one layer}\label{layer}
+
+\begin{prop}\label{estimates}
+Let $\B\subseteq2^L$ be union-closed, $v=\mu(\up\B)<1/3$, and let $\Hh\subseteq2^L$ satisfy $X\cup Y\in\B$ for $X\in\B$, $Y\in\Hh$ and $\mu(\Gamma_j(\Hh))\ge v$ for all $j\in L$. Put $b=\mu(\B)$ and $s=S(\B)/2^{|L|}$. Then
+\begin{gather}
+ b\le v,\qquad s\ge3b-v,\label{simple}\\
+ ab-s\le c+uv\quad\text{for each of the three rows $(a,c,u)$ of Table~\ref{table}.}\label{three}
+\end{gather}
+\end{prop}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccccccccc}
+\toprule
+File & $a$ & $c$ & $u$ & $n_0$ & $D$ & $J$ & leaves & least value of \eqref{quadratic}\\
+\midrule
+\texttt{low} & $1/2$ & $47/2000$ & $0$ & $64$ & $4$ & $5$ & $12$ & $1.87\cdot10^{-4}$\\
+\texttt{main} & $3/2$ & $487/10000$ & $0$ & $32$ & $6$ & $9$ & $56$ & $1.25\cdot10^{-4}$\\
+\texttt{fourth} & $1231/519$ & $49/2076$ & $133/346$ & $8$ & $4$ & $3$ & $37$ & $6.81\cdot10^{-4}$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The three estimates and their certificates. The last column is rounded down.}\label{table}
+\end{table}
+
+The columns $n_0,D,J$ are parameters of the proof below. The first two rows are used for the first three layers and the last row for the fourth, where its odd-looking constants come from a cut (Section~\ref{sum}).
+
+\begin{proof}
+Clearly $\B\subseteq\up\B$ gives $b\le v$. If $v=0$ then $\B=\varnothing$ and everything is trivial, so let $v>0$. By Lemma~\ref{links} we may use $\lambda=2v/(1-v)\in(0,1)$ in \eqref{main-transfer}. Let
+\[
+ r_m=\mu(\{y\in\up\B:M(y)=m\})/v,\qquad R_j=\sum_{m\le j}r_m .
+\]
+Then $r_m\ge0$, $\sum_mr_m=1$ and $0\le R_1\le R_2\le\dots\le1$. There are $Nvr_m/m$ members $X$ with $M_X=m$, and $2e_X\le m\theta_m$. Hence
+\begin{equation}\label{basic}
+ b=v\sum_m\frac{r_m}m,\qquad \eta_m\le vr_m\frac{\theta_m}m,\qquad \beta_j\ge Q(vR_j)\ge2vR_j .
+\end{equation}
+We often use $\sum_{j\ge m}\frac1{j(j+1)}=\frac1m$, and so $\sum_j\frac{R_j}{j(j+1)}=\sum_m\frac{r_m}m$. With $\theta_m\le m-1$, \eqref{identity} gives $s\ge2b-v\sum_mr_m(1-1/m)=3b-v$, which is \eqref{simple}.
+
+\smallskip
+\emph{Reduction of \eqref{three} to finitely many inequalities.}
+Fix a closed interval $[\lambda_-,\lambda_+]\subseteq[0,1]$ containing $\lambda$. Since $v=\lambda/(2+\lambda)$, we have $v\le V:=\lambda_+/(2+\lambda_+)\le1/3$. By Lemma~\ref{thirds}, in particular the monotonicity of $f_D(x)/x$,
+\begin{equation}\label{phi}
+ \beta_j/v\ \ge\ 2R_j+\phi(R_j),\qquad \phi(x)=f_D(Vx)/V .
+\end{equation}
+Here $\phi\ge0$ is linear between consecutive elements of the finite set of \emph{breakpoints}
+\[
+ \{0,1\}\cup\Bigl(\bigl\{\tfrac1{3\cdot2^kV},\tfrac1{4\cdot2^kV}:0\le k\le D\bigr\}\cap[0,1]\Bigr).
+\]
+
+Since Proposition~\ref{transfer} holds for all admissible prices, we may choose them depending on $\B$, namely on $\lambda$ and on the numbers $R_j$. Take prices $t_j,g_m,h_m$ satisfying \eqref{signs}--\eqref{residual} and vanishing for $j,m\ge n_0$. Let $J<n_0$, and suppose $\sigma_j,\tau_j$ $(1\le j\le J)$ satisfy
+\begin{equation}\label{minorant}
+ \frac{1-t_j}{j(j+1)}\phi(R_j)\ \ge\ \sigma_jR_j+\tau_j .
+\end{equation}
+Subtract \eqref{main-transfer} from the identity \eqref{identity} and use \eqref{basic}, \eqref{phi}. This is allowed since $1-t_j\ge0$ and $1-\lambda h_m\ge0$, which is where $\lambda\le1$, $t_j\le1$ and $h_m\le1$ are needed. For $j>J$ we drop the nonnegative term with $\phi$. We get
+\begin{align*}
+ ab-s
+ &\le ab-\sum_j\frac{(1-t_j)\beta_j}{j(j+1)}+\sum_m(1-\lambda h_m)\eta_m\\
+ &\le v\sum_mr_m\left(\frac{a-2+(1-\lambda h_m)\theta_m}m+2P_m-\sum_{m\le j\le J}\sigma_j-\sum_{j\le J}\tau_j\right),
+\end{align*}
+because $\sum_j\frac{(1-t_j)2R_j}{j(j+1)}=\sum_mr_m(\frac2m-2P_m)$. Since $1/v=1+2/\lambda$, the estimate $ab-s\le c+uv$ follows if for each $m\ge1$ the bracket is at most $u+c(2+\lambda)/\lambda$. With
+\[
+ \kappa_m=\frac{a-2+\theta_m}m+2P_m-\sum_{m\le j\le J}\sigma_j-\sum_{j\le J}\tau_j-u
+\]
+this is implied by
+\begin{equation}\label{quadratic}
+ \frac{h_m\theta_m}m\lambda^2+(c-\kappa_m)\lambda+2c>0\qquad\text{for all }\lambda\in[\lambda_-,\lambda_+].
+\end{equation}
+It suffices to check $1\le m\le n_0$. Indeed for $m\ge n_0$ all prices and all $\sigma_j$ with $j\ge m$ vanish, so only $(a-2+\theta_m)/m$ depends on $m$. It is at most $(a-2+\log_2m)/m$, with equality at the power of two $m=n_0$. This bound decreases once $a-2+\log_2m\ge1/\ln2$, which holds from $n_0$ on in all three rows, because $a-2+\log_2n_0>\frac32>1/\ln2$.
+
+\smallskip
+\emph{The certificates.}
+For each row, the certificate divides $[0,1]$ into closed intervals for $\lambda$ with ends in $\frac1{128}\mathbb Z$. For each interval it gives a binary tree. The root allows all sequences $0\le R_1\le\dots\le R_J\le1$. An inner node names an index $j$ and a breakpoint $x$. One branch assumes $R_j\le x$, hence $R_i\le x$ for $i\le j$. The other assumes $R_j\ge x$, hence $R_i\ge x$ for $i\ge j$. So the two branches cover the node, and at each node every $R_j$ is confined to a closed interval between two breakpoints. For a given $\B$ we use an interval containing $\lambda$ and a leaf whose conditions hold for $R_1,\dots,R_J$. There may be several, and any of them will do. A leaf lists integer multiples of $10^{-8}$ for
+\[
+ t_1,\dots,t_{n_0-1},\quad g_1,\dots,g_{n_0-1},\quad h_1,\dots,h_{n_0-1},\quad\sigma_1,\dots,\sigma_J,\quad\tau_1,\dots,\tau_J .
+\]
+At each leaf the checker (Section~\ref{remarks}) verifies the following with rational arithmetic.
+\begin{itemize}
+\item $0\le t_j\le1$, the conditions \eqref{signs}, and every instance of \eqref{adjacent} and \eqref{residual} with $m<n_0$. For $m\ge n_0$ these are trivial, since $g_m=h_m=P_m=0\le P_l$.
+\item \eqref{minorant} at every breakpoint in the interval allowed for $R_j$. As $\phi$ is linear in between, this gives \eqref{minorant} on the interval.
+\item \eqref{quadratic} for $1\le m\le n_0$, by minimizing a convex quadratic exactly over a closed interval.
+\end{itemize}
+All $105$ leaves pass. The last column of Table~\ref{table} gives the least minimum in \eqref{quadratic}.
+\end{proof}
+
+\section{Reduction to a family without small members}\label{reduction}
+
+\begin{lem}\label{reduce}
+Theorem~\ref{main} holds if there is no union-closed family $\F\subseteq2^E$ on a nonempty finite set $E$ with the following properties.
+\begin{enumerate}
+\item[(a)] $\varnothing\in\F$, and $\{x\}\notin\F$ for all $x\in E$.
+\item[(b)] The subfamilies $\{A\in\F:x\in A\}$, $x\in E$, are nonempty and distinct.
+\item[(c)] Every point lies in at most half of the members of $\F$.
+\item[(d)] $|\F|\ge2^{|E|}/16$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Let $\F$ be as in Theorem~\ref{main}. Delete the unused points, and from each class of points lying in the same members keep one. This does not change the number of members, union closure or the frequencies. We get a family $\F'$ on $n$ points satisfying (b), (c) and $|\F'|\ge2^n/16$. It is enough to show that $\F'$ is the full cube on its ground set $E'$, since then $\F$ is the block family whose blocks are the classes. If $n=0$ this is clear.
+
+Suppose $n\ge1$ and $\varnothing\notin\F'$. Then $\F'\cup\{\varnothing\}$ is union-closed, satisfies (b) and the size bound, and each point lies in fewer than half of its members. If the claim is known for families containing $\varnothing$, this family is $2^{E'}$, where each point lies in exactly half of the members, a contradiction. So we may assume $\varnothing\in\F'$.
+
+Let $E_0=\{x:\{x\}\in\F'\}$. For $x\in E_0$ the map $A\mapsto A+x$ is an injection from the members without $x$ into the members with $x$. By (c) it is a bijection, so $\F'$ is closed under adding and removing points of $E_0$. Thus $\F'$ is the product of $2^{E_0}$ with the family $\F''$ of members disjoint from $E_0$, considered on $E''=E'\setminus E_0$. Densities and frequencies are the same in $\F''$, and it satisfies (a)--(d) if $E''\ne\varnothing$. So by assumption $E''=\varnothing$ and $\F'=2^{E'}$.
+\end{proof}
+
+From now on let $\F\subseteq2^E$ satisfy (a)--(d). We look for a contradiction. Property (d) will only be used in Section~\ref{finish}.
+
+Choose a maximal collection of disjoint two-point members $\Pi_1,\dots,\Pi_p$ of $\F$. Let $W=E\setminus(\Pi_1\cup\dots\cup\Pi_p)$ and $w=|W|$. We call the $\Pi_k$ the \emph{pairs}.
+
+\begin{lem}\label{pairs}
+\begin{enumerate}
+\item[(i)] If $A\in\F$ then $A\cup\Pi_k\in\F$ and $A\setminus\Pi_k\in\F$ for each $k$. In particular $A\cap W\in\F$.
+\item[(ii)] The members of $\F$ disjoint from $W$ are exactly the $2^p$ unions of pairs.
+\item[(iii)] Each nonempty member of $\F$ contained in $W$ has at least three points.
+\item[(iv)] $w\ge7$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(i) The first claim is union closure. For fixed $C\subseteq E\setminus\Pi_k$ consider the members $A$ with $A\setminus\Pi_k=C$. If there are any, then $C\cup\Pi_k$ is one of them. Sum $2|A\cap\Pi_k|-2$ over these members. The value is $2$ for $C\cup\Pi_k$, $-2$ for $C$ and $0$ for the other two sets. So the sum is $2$ if $C\notin\F$ and $0$ if $C\in\F$. The total over all $C$ is at most zero by (c). So $C\in\F$ whenever some member $A$ has $A\setminus\Pi_k=C$.
+
+(ii) Unions of pairs are members. Suppose $A\in\F$ is disjoint from $W$ and contains exactly one point $x$ of some pair. Removing all other pairs by (i) gives $\{x\}\in\F$, contrary to (a).
+
+(iii) One point is excluded by (a), two points by the maximal choice of the pairs.
+
+(iv) If $w=0$, then $\F$ consists of the unions of pairs by (ii). Since $E\ne\varnothing$ there is a pair, and its two points lie in the same members, contrary to (b). Let $1\le w\le6$. By (b) each point of $W$ lies in a member, and by (i) in one contained in $W$. The union of these is $W$, so $W\in\F$ and $w\ge3$ by (iii). Summing (c) over $W$ gives
+\[
+ \sum_{A\in\F}(2|A\cap W|-w)\le0 .
+\]
+The $2^p$ members disjoint from $W$ contribute $-w$ each. The unions of $W$ with pairs are $2^p$ members which contribute $+w$ each. For every other member, $A\cap W$ is a nonempty member of $\F$, so by (iii) it contributes at least $6-w\ge0$. Hence each other member contributes zero. If $w\le5$ there are no other members, and all points of $W$ lie in the same members. If $w=6$, every other member has $|A\cap W|=3$. Two different such triples $A\cap W$ have a union in $\F$ with more than three points, which must be $W$. So they are complementary, and there are at most two triples. In each case some three points of $W$ lie in the same members of $\F$. This contradicts (b).
+\end{proof}
+
+\section{Small links and the order of deletion}\label{order}
+
+\begin{lem}\label{thin}
+For every nonempty $K\subseteq W$ there is $j\in K$ with $\mu(\Gamma_j(\F\cap2^K))<1/3$.
+\end{lem}
+
+\begin{proof}
+Suppose not. By Lemma~\ref{links}, $\Hh=\F\cap2^K$ has link constant $1$. For $C\subseteq E\setminus K$ let $\F_C=\{A\cap K:A\in\F,\ A\setminus K=C\}$. This is union-closed on $K$, and $X\cup Y\in\F_C$ for $X\in\F_C$, $Y\in\Hh$. By Lemma~\ref{redistribution} each $\F_C$ has nonnegative score on $K$. The scores add up to at most zero by (c), so they all vanish. In particular $S(\Hh)=0$, since $\Hh=\F_\varnothing$.
+
+If $\Hh=\{\varnothing\}$, its links are empty, contrary to our assumption. Otherwise let $A$ be a minimal nonempty member of $\Hh$ and $k=|A|$. Then $k\ge3$ by Lemma~\ref{pairs}(iii). Pick $i\in A$ and consider the edge from $y=A-i$ to $A$, with cores $\varnothing$ and $A$ in $\Hh$. Here $d=k-1$, and both indicators in \eqref{edge} vanish because $\{i\}$ and $A-i$ are not in $\Hh$. Let $m=M_\varnothing$ and $l=M_A$. For $Z\in\Delta_A$ and a proper subset $R$ of $A$ we have $R\cup Z\in\Delta_\varnothing$. Indeed a member of $\Hh$ inside $R\cup Z$ lies in $A$, hence in $R$, and is empty by the choice of $A$. These sets are distinct, so $m\ge(2^k-1)l$. For $k\ge3$ we have $2d+1=2k-1<2^k-1$, and therefore
+\[
+ \frac{2d}m<\frac1l-\frac1m .
+\]
+So \eqref{edge} with $t_j=g_m=h_m=1$ is strict on this edge, and Lemma~\ref{redistribution} gives $S(\Hh)>0$, a contradiction.
+\end{proof}
+
+The general count $m\ge(2^d+1)l$ from the proof of Proposition~\ref{transfer} would not be enough here, since it gives only $2d+1\le m/l$ for $k=3$.
+
+\begin{lem}\label{deletion}
+The points of $W$ can be ordered $q_1,\dots,q_w$ so that the following holds for $1\le j\le w$. Put
+\[
+ E_j=E\setminus\{q_1,\dots,q_{j-1}\},\quad \F_j=\F\cap2^{E_j},\quad
+ \B_j=\{A-q_j:q_j\in A\in\F_j\}\subseteq2^{E_{j+1}},\quad v_j=\mu(\up\B_j).
+\]
+\begin{enumerate}
+\item[(i)] $\mu(\Gamma_x(\F_j))\ge v_j$ for all $x\in E_j$, with equality at $x=q_j$.
+\item[(ii)] $v_j<1/3$, and $2^{w-j}v_j$ is an integer. Hence $2^{w-j}v_j\le\lfloor2^{w-j}/3\rfloor$.
+\item[(iii)] Proposition~\ref{estimates} applies to $\B=\B_j$ and $\Hh=\F_{j+1}\cup\B_j$ on $L=E_{j+1}$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Suppose $q_1,\dots,q_{j-1}$ are chosen and let $W_j=W\cap E_j$. For a point $x$ of a pair $\{x,x'\}$, this pair is in $\F_j$, so $\Gamma_x(\F_j)$ contains all sets containing $x'$ and has measure at least $1/2$. For $x\in W_j$, removing pairs by Lemma~\ref{pairs}(i) shows that $X\in\Gamma_x(\F_j)$ if and only if $X\cap W_j\in\Gamma_x(\F\cap2^{W_j})$. So both links have the same measure, a multiple of $2^{-(w-j)}$. By Lemma~\ref{thin} with $K=W_j$ it is below $1/3$ for some $x$. Let $q_j$ be a point of $E_j$ whose upward link in $\F_j$ has the least measure. Then $q_j\in W_j$. By definition $\Gamma_{q_j}(\F_j)=\up\B_j$. This proves (i) and (ii).
+
+For (iii), $\B_j$ is union-closed, and joining a member of $\F_{j+1}$ or $\B_j$ to a member of $\B_j$ gives a member of $\B_j$. Let $x\in E_{j+1}$. For $X\subseteq E_{j+1}-x$ we have $X\in\Gamma_x(\Hh)$ if and only if $X+q_j\in\Gamma_x(\F_j)$, since $\Hh$ consists of the sets $Y-q_j$ with $Y\in\F_j$. So $\mu(\Gamma_x(\Hh))$ is the measure of the upset $\Gamma_x(\F_j)$ conditioned on containing $q_j$, which is at least its unconditional measure, hence at least $v_j$.
+\end{proof}
+
+\section{Adding the layers}\label{sum}
+
+Write $b_j=\mu(\B_j)$ and $s_j=S(\B_j)/2^{|E_{j+1}|}$ for the density and score of the $j$th layer, where $|E_{j+1}|=w-j+2p$. Let $S_*$ be the total score of $\F$ on all points except $q_1$,
+\[
+ S_*=\sum_{A\in\F}\bigl(2|A-q_1|-(|E|-1)\bigr)\le0
+\]
+by (c). We bound
+\[
+ \mathcal D=2^{-|E|}\bigl(\tfrac32|\F|-S_*\bigr)\ \ge\ \tfrac32\,2^{-|E|}|\F| .
+\]
+Each member of $\F$ either is disjoint from $W$ or has a first point $q_j$ in the chosen order. In the second case it corresponds to a member of $\B_j$. If $j\ge2$, the points $q_2,\dots,q_j$ contribute $-(j-2)+1=3-j$ to its part in $S_*$, and if $j=1$ they contribute nothing. The $2^p$ members disjoint from $W$ have total score zero on the pairs by Lemma~\ref{pairs}(ii), and $-(w-1)$ each on $W-q_1$. Therefore
+\begin{equation}\label{layers}
+ \mathcal D=2^{-w-p}\bigl(w+\tfrac12\bigr)+\sum_{j=1}^w2^{-j}(a_jb_j-s_j),\qquad a_1=\tfrac32,\quad a_j=j-\tfrac32\ (j\ge2).
+\end{equation}
+
+\subsection*{Cuts}
+The bounds \eqref{simple}, \eqref{three} for each layer do not suffice for $1/16$. We also use (c) for the points of $E_i$ alone. For $1\le i\le w$ let $T_i=2^{-|E|}S(\F_i)$, where the score is taken on $E_i$. As in \eqref{layers}, the points $q_i,\dots,q_j$ contribute $1+i-j$ for a member with first point $q_j$, so
+\begin{equation}\label{cutsum}
+ T_i=-2^{-w-p}(w-i+1)+\sum_{j=i}^w2^{-j}\bigl((1+i-j)b_j+s_j\bigr).
+\end{equation}
+
+\begin{lem}\label{cut}
+For $2\le i\le w$ we have $T_i\le2^{-i}K_i(\frac13-v_i)$ with $K_i=\frac34(2^i-2)$.
+\end{lem}
+
+\begin{proof}
+For $C\subseteq\{q_1,\dots,q_{i-1}\}$ let $\G_C=\{A\cap E_i:A\in\F,\ A\setminus E_i=C\}$. Then $\G_\varnothing=\F_i$, and $\sum_CS(\G_C)\le0$ by (c). Each $\G_C$ is union-closed, and joining a member of $\F_i$ to a member of $\G_C$ gives a member of $\G_C$. By Lemma~\ref{deletion}(i) and Lemma~\ref{links}, $\F_i$ has link constant $\lambda_i=2v_i/(1-v_i)<1$. So Lemma~\ref{redistribution} gives
+\[
+ T_i\le-2^{-|E|}\sum_{C\ne\varnothing}S(\G_C)\le\frac{1-\lambda_i}2\sum_{C\ne\varnothing}2^{-(i-1)}\mu(\up\G_C).
+\]
+Consider the sets $C$ whose first point is $q_j$, where $j<i$, and write $C=\{q_j\}\cup C'$. If $X\in\up\G_C$ then $X\cup C'\in\up\B_j$, and different pairs $(X,C')$ give different sets $X\cup C'\subseteq E_{j+1}$. Summing over the $2^{i-1-j}$ sets $C'$ shows that these $C$ contribute at most $2^{-j}v_j$ to the last sum. By $v_j<1/3$ the sum is at most $\frac13(1-2^{1-i})$. Finally
+\[
+ 1-\lambda_i=\frac{3(\frac13-v_i)}{1-v_i}\le\tfrac92\bigl(\tfrac13-v_i\bigr),
+\]
+and $\frac12\cdot\frac92\cdot\frac13(1-2^{1-i})=\frac34(1-2^{1-i})=2^{-i}K_i$.
+\end{proof}
+
+Let $\alpha_i\ge0$ for $4\le i\le\min(w,10)$, and $\alpha_i=0$ for all other $i$. By Lemma~\ref{cut} each of the quantities $\alpha_i\bigl(2^{-i}K_i(\frac13-v_i)-T_i\bigr)$ is nonnegative. We may therefore add them to $\mathcal D$. A cut at $i$ requires $w\ge i$, and any cut may be left out. Put
+\[
+ \gamma_j=1+\sum_{i\le j}\alpha_i,\qquad
+ C_j=j-\tfrac72+\sum_{i\le j}\alpha_i(j-i-3),\qquad
+ \Lambda_j=C_j-\alpha_jK_j,
+\]
+\[
+ \Omega(w)=w+\tfrac12+\sum_i\alpha_i(w-i+1).
+\]
+By \eqref{layers} and \eqref{cutsum}, $\mathcal D$ is at most $2^{-w-p}\Omega(w)$ plus the sum over $j$ of $2^{-j}$ times
+\begin{equation}\label{layerj}
+ \Bigl(a_j+\sum_{i\le j}\alpha_i(j-i-1)\Bigr)b_j-\gamma_js_j+\alpha_jK_j\bigl(\tfrac13-v_j\bigr).
+\end{equation}
+
+\emph{Layers 1, 2, 3.} There is no cut here, and the slopes $a_j$ are $\frac32,\frac12,\frac32$. By \eqref{three}, \eqref{layerj} is at most $\frac{487}{10000}$, $\frac{47}{2000}$, $\frac{487}{10000}$.
+
+\emph{Layer 4.} We always take $\alpha_4=\frac{38}{1000}$. Then $\alpha_4K_4=\frac{399}{1000}$, and \eqref{layerj} equals
+\[
+ 2.462\,b_4-1.038\,s_4+0.399\bigl(\tfrac13-v_4\bigr)
+ =1.038\left(\tfrac{1231}{519}b_4-s_4-\tfrac{133}{346}v_4\right)+0.133 .
+\]
+By the last row of Table~\ref{table} this is at most $1.038\cdot\frac{49}{2076}+0.133=0.0245+0.133=\frac{63}{400}$. This is how the constants in that row arise.
+
+\emph{Layers $j\ge5$.} Here $a_j+\sum_{i\le j}\alpha_i(j-i-1)=C_j+2\gamma_j$. If $C_j\ge\gamma_j$ and $\Lambda_j\ge0$, then \eqref{simple} shows that \eqref{layerj} is at most
+\[
+ (C_j-\gamma_j)b_j+\gamma_jv_j+\alpha_jK_j\bigl(\tfrac13-v_j\bigr)\le\Lambda_jv_j+\tfrac13\alpha_jK_j .
+\]
+
+In total, if $C_j\ge\gamma_j$ and $\Lambda_j\ge0$ for $5\le j\le w$, then
+\begin{equation}\label{total}
+ \mathcal D\le\frac{0.0487}2+\frac{0.0235}4+\frac{0.0487}8+\frac{0.1575}{16}
+ +\sum_{j=5}^w2^{-j}\Bigl(\Lambda_jv_j+\tfrac13\alpha_jK_j\Bigr)+2^{-w-p}\Omega(w).
+\end{equation}
+The first four terms add up to $\frac{1477}{32000}$.
+
+\section{End of the proof}\label{finish}
+
+By (d) and the definition of $\mathcal D$ we have $\mathcal D\ge\frac32\cdot\frac1{16}=\frac3{32}$. We now contradict this, or (b), (c), for each $w\ge7$.
+
+\subsection*{\texorpdfstring{The case $w\ge13$}{The case w >= 13}}
+Take the multipliers in Table~\ref{alphas}. The table shows $C_j\ge\gamma_j$ and $\Lambda_j\ge0$ for $5\le j\le10$. For $j\ge10$ we have $\gamma_j=1.218$ and $C_{j+1}-C_j=1.218$, so the same holds for all $j\ge5$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccccccc}
+\toprule
+$j$ & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+\midrule
+$1000\,\alpha_j$ & 38 & 55 & 47 & 34 & 22 & 14 & 8\\
+$\gamma_j$ & 1.038 & 1.093 & 1.140 & 1.174 & 1.196 & 1.210 & 1.218\\
+$C_j$ & & 1.259 & 2.211 & 3.249 & 4.357 & 5.511 & 6.697\\
+$\Lambda_j$ & & 0.0215 & 0.0255 & 0.036 & 0.166 & 0.156 & 0.565\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The multipliers for $w\ge13$. All entries are exact.}\label{alphas}
+\end{table}
+
+By Lemma~\ref{deletion}(ii), $v_j\le\frac13-2^{-(w-j)}\{2^{w-j}/3\}$, where $\{\cdot\}$ is the fractional part. Since $\Lambda_j+\alpha_jK_j=C_j$, the sum in \eqref{total} is at most
+\[
+ \frac13\sum_{j=5}^w2^{-j}C_j-2^{-w}\sum_{j=5}^w\Lambda_j\{2^{w-j}/3\},
+ \qquad\text{and}\qquad
+ \sum_{j>w}2^{-j}C_j=2^{-w}C_{w+2},
+\]
+because $C_j$ is affine in $j\ge10$. So \eqref{total} is at most
+\begin{equation}\label{infinite}
+ \frac{1477}{32000}+\frac13\sum_{j=5}^\infty2^{-j}C_j-2^{-w}\Bigl(\tfrac13C_{w+2}+\sum_{j=5}^w\Lambda_j\{2^{w-j}/3\}-2^{-p}\Omega(w)\Bigr).
+\end{equation}
+The last bracket is nonnegative. At $w=13$ its value for $p=0$ is $\frac{10753}{6000}$. For $w\ge14$ replace every fractional part by its lower bound $\frac13$. The resulting expression for $p=0$ equals $\frac{77}{50}$ at $w=14$. When $w$ increases by one it grows by $\frac13(1.218+C_{w+1})-1.218>0$, since $C_{w+1}\ge C_{15}=12.787$.
+
+It remains to compute the infinite sum. We have $\sum_{j\ge5}2^{-j}(j-\frac72)=\frac5{32}$, and $\sum_{j\ge i}2^{-j}(j-i-3)=-4\cdot2^{-i}$. For $i=4$ the sum over $j\ge5$ is $-\frac14+\frac3{16}=-\frac1{16}$. Hence
+\[
+ \mathcal D\le\frac{1477}{32000}+\frac5{96}-\frac{\alpha_4}{48}-\frac43\sum_{i=5}^{10}2^{-i}\alpha_i
+ =\frac{17983}{192000}<\frac{18000}{192000}=\frac3{32},
+\]
+a contradiction. In terms of density, $|\F|/2^{|E|}\le\frac{17983}{288000}<0.06245<\frac1{16}$.
+
+\subsection*{\texorpdfstring{The case $7\le w\le12$, general bounds}{The case 7 <= w <= 12, general bounds}}
+Use $\alpha_4=0.038$, and in addition $\alpha_5=0.055$ if $w\ge9$. All other multipliers are zero. Again $C_j\ge\gamma_j$ and $\Lambda_j\ge0$ for $5\le j\le w$. In \eqref{total} insert $v_j\le2^{-(w-j)}\lfloor2^{w-j}/3\rfloor$.
+
+If $p\ge1$, it is enough to take $p=1$. The resulting upper bounds for $\frac23\mathcal D$, rounded up, are in the second column of Table~\ref{short}. All are below $\frac1{16}=0.0625$, a contradiction.
+
+Let $p=0$. Now $2^w\mathcal D=\frac32|\F|-S_*$. For $j\le3$ the contribution $2^{w-j}(a_jb_j-s_j)=a_j|\B_j|-S(\B_j)$ of layer $j$ is a multiple of $\frac12$, so we may round its bound down to a multiple of $\frac12$. We do not round layer 4, since its bound includes a part of the cut. This gives the third column of Table~\ref{short}. On the other hand (d) gives $\frac32|\F|-S_*\ge\frac32\cdot2^{w-4}$, the last column. This is a contradiction for $9\le w\le12$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccc}
+\toprule
+$w$ & $p\ge1$: density at most & $p=0$: $\frac32|\F|-S_*$ at most & needed\\
+\midrule
+7 & 0.0582 & 14.336 & 12\\
+8 & 0.0560 & 25.52 & 24\\
+9 & 0.0567 & 47.8995 & 48\\
+10 & 0.0583 & 94.279 & 96\\
+11 & 0.0596 & 188.1525 & 192\\
+12 & 0.0609 & 379.823 & 384\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Bounds for $7\le w\le12$. The third and fourth columns are exact.}\label{short}
+\end{table}
+
+\subsection*{\texorpdfstring{The cases $w=7,8$ without pairs}{The cases w = 7, 8 without pairs}}
+Now $E=W$. By (a) and Lemma~\ref{pairs}(iii), $\varnothing\in\F$ and all other members have at least three points. Also $W\in\F$ by (b). The number $S_*$ is the sum over the $w-1$ points $x\ne q_1$ of $2|\{A\in\F:x\in A\}|-|\F|$. These terms are at most zero, and all have the parity of $|\F|$. If $|\F|$ is odd, then $S_*\le-(w-1)$.
+
+\emph{Let $w=7$.} By (d), $|\F|\ge8$. If $|\F|=9$, then $\frac32|\F|-S_*\ge13.5+6$, and if $|\F|\ge10$ it is at least $15$. Both exceed $14.336$. So $|\F|=8$. Order the points $x_1,\dots,x_7$ by increasing frequency. For $k\le3$ let $A_k$ be the union of all members of $\F$ avoiding $x_k$. For $l>k$, some member contains $x_l$ and avoids $x_k$, since otherwise the members containing $x_l$ would all contain $x_k$, and by the order of frequencies $x_k$ and $x_l$ would lie in the same members. Thus $x_k\notin A_k\supseteq\{x_{k+1},\dots,x_7\}$. So $A_1,A_2,A_3$ are distinct members with at least $6,5,4$ points, and none of them is $W$. With $W$ and the three other nonempty members we get
+\[
+ \sum_{A\in\F}|A|\ge7+6+5+4+3\cdot3=31 .
+\]
+But by (c) this sum is at most $7\cdot4=28$.
+
+\emph{Let $w=8$.} By (d), $|\F|\ge16$. If $|\F|=17$, then $\frac32|\F|-S_*\ge25.5+7$, and if $|\F|\ge18$ it is at least $27$. Both exceed $25.52$. So $|\F|=16$ and $S_*\ge24-25.52>-2$. All terms of $S_*$ are even and at most zero, so all are zero. The seven points $x\ne q_1$ lie in exactly $8$ members each. For each such $x$ let $A_x$ be the union of the members avoiding $x$. If $x'$ is another of the seven points, some member contains $x'$ and avoids $x$, since otherwise $x,x'$ would lie in the same $8$ members. So $A_x$ contains the six other points and not $x$. The seven sets $A_x$ are distinct members with at least six points, different from $W$. With $W$ and the seven other nonempty members,
+\[
+ \sum_{A\in\F}|A|\ge8+7\cdot6+7\cdot3=71 .
+\]
+But by (c) this sum is at most $8\cdot8=64$.
+
+So no family satisfies (a)--(d), and Theorem~\ref{main} follows from Lemma~\ref{reduce}. \qed
+
+\section{Remarks}\label{remarks}
+
+\subsection*{The checker}
+The proof depends on a computation in two places. One is the verification of the $105$ leaves in the proof of Proposition~\ref{estimates}. The other is the arithmetic of Sections~\ref{sum} and~\ref{finish}, which can also be done by hand. The program \texttt{checks/check.py} does both. It uses only the standard library of Python 3.10 or later and rational arithmetic, and runs in about a second. It does not construct any of the numbers in the certificates. It reads them from three files and tests the inequalities stated above. We found the certificates by linear programming in floating-point arithmetic, since for fixed $\lambda$ all conditions are linear in the unknowns $t,g,h,\sigma,\tau$. The results were then rounded. Nothing in the proof relies on the search. A second program, \texttt{checks/tests.py}, compares the lemmas with their definitions on small families and confirms that the checker rejects altered certificates. It is not part of the proof.
+
+\subsection*{The formal proof}
+Theorem~\ref{main} and Corollaries~\ref{equality} and~\ref{frankl} have been proved in Lean~4 with Mathlib. The files are in \texttt{lean}. The short file \texttt{lean/Sixteenth/MainStatement.lean} contains the exact statements and depends only on Mathlib. The proof uses no axioms beyond the three standard ones of Lean. It includes the edge-isoperimetric inequality that we cite in Section~\ref{cube}. The conditions on the $105$ leaves are evaluated by the Lean kernel from the same numbers, without \texttt{native\_decide}. So the formal proof does not depend on \texttt{check.py}.
+
+The formal proof has the same steps as the one above and is organized slightly differently. Families on the remaining points are extended freely over the deleted points, so that all measures refer to one cube, and the sum over the layers is carried out by recursion on the number of deleted points. The file \texttt{lean/README.md} says where each section is formalized.
+
+\subsection*{Where the hypotheses are used}
+Union closure enters mainly through the existence of cores. That no member contained in $W$ has one or two points is used for Lemmas~\ref{pairs} and~\ref{thin} and at $w=7,8$. The bound of one half on the frequencies is used for the product structure in Lemma~\ref{reduce}, for Lemma~\ref{pairs}, for the nonpositive total score in Lemmas~\ref{thin} and~\ref{cut} and in $S_*\le0$, and for the incidence counts at $w=7,8$. That the points are distinguished by the members is used for $w\le8$ only. The size of $\F$ enters only in Section~\ref{finish}, through $\mathcal D\ge\frac3{32}$ and the possible values of $|\F|$ at $w=7,8$.
+
+\subsection*{The margin}
+For $w\ge13$ the bound on the density is $\frac{17983}{288000}$, less than $6\cdot10^{-5}$ below $\frac1{16}$. The case $w=9$ without pairs is also tight. There the bound $47.8995$ against the needed $48$ depends on rounding the first three layers to half-integers, and without rounding it would be $48.4915$. The conclusion therefore depends on every constant above. All minima in \eqref{quadratic} are positive, so the constants $c$ in Table~\ref{table} could be lowered slightly, but we do not know how to lower the threshold substantially.
+
+\subsection*{AI assistance}
+AI systems developed the argument from the cited work, found the certificates, wrote the programs and the formal proof, and drafted this paper. Separate AI reviewers checked the proof. The theorem has been verified in Lean as described above. The paper has not been checked independently by a human mathematician.
+
+\begin{thebibliography}{99}
+\bibitem{Bai} X. Bai, \emph{The union-closed sets conjecture for dense families}, preprint, 22 December 2026. \href{https://doi.org/10.5281/zenodo.25519906}{doi:10.5281/zenodo.25519906}.
+\bibitem{BBE} I. Balla, B. Bollob\'as and T. Eccles, \emph{Union-closed families of sets}, J. Combin. Theory Ser. A \textbf{120} (2013), 531--544. \href{https://doi.org/10.1016/j.jcta.2012.10.005}{doi:10.1016/j.jcta.2012.10.005}.
+\bibitem{BS} H. Bruhn and O. Schaudt, \emph{The journey of the union-closed sets conjecture}, Graphs Combin. \textbf{31} (2015), 2043--2074. \href{https://arxiv.org/abs/1309.3297}{arXiv:1309.3297}.
+\bibitem{Dumitru} B. Dumitru, \emph{An improved frequency bound for union-closed families}, preprint, 2026. \href{https://hexagonmath.org/2612.04815v1}{Hexagon 2612.04815v1}.
+\bibitem{Eccles} T. Eccles, \emph{A stability result for the union-closed size problem}, Combin. Probab. Comput. \textbf{25} (2016), 399--418. \href{https://doi.org/10.1017/S0963548315000176}{doi:10.1017/S0963548315000176}.
+\bibitem{Gilmer} J. Gilmer, \emph{A constant lower bound for the union-closed sets conjecture}, preprint, 2022. \href{https://arxiv.org/abs/2211.09055}{arXiv:2211.09055}.
+\bibitem{Harper} L. H. Harper, \emph{Optimal assignments of numbers to vertices}, J. Soc. Indust. Appl. Math. \textbf{12} (1964), 131--135.
+\bibitem{Hart} S. Hart, \emph{A note on the edges of the $n$-cube}, Discrete Math. \textbf{14} (1976), 157--163.
+\bibitem{Karpas} I. Karpas, \emph{Two results on union-closed families}, preprint, 2017. \href{https://arxiv.org/abs/1708.01434}{arXiv:1708.01434}.
+\bibitem{Long} C. D. Long, \emph{Frankl's conjecture at cube density $17/48$}, preprint, 2026. \href{https://hexagonmath.org/2612.01185v1}{Hexagon 2612.01185v1}.
+\bibitem{LongTwo} C. D. Long, \emph{Beyond two fifths in Frankl's union-closed sets conjecture via coupled resampling and ordered entropy projections}, preprint, 2026. \href{https://hexagonmath.org/2612.01607v1}{Hexagon 2612.01607v1}.
+\bibitem{Poonen} B. Poonen, \emph{Union-closed families}, J. Combin. Theory Ser. A \textbf{59} (1992), 253--268. \href{https://doi.org/10.1016/0097-3165(92)90068-6}{doi:10.1016/0097-3165(92)90068-6}.
+\bibitem{root} richcfno1, \emph{Single-root tests characterize stable-family inequalities}, Formal Math Studies, 2026. \href{https://github.com/richcfno1/formal-math-studies/blob/4939faf725bd50419198196ee074e5c89a192b85/studies/single-root-certificates/writeup/main.md}{Study at commit 4939faf}.
+\bibitem{ShaoZhou} W. Shao and Y. Zhou, \emph{A frequency bound above $0.4042$ for union-closed families}, preprint, 13 December 2026. \href{https://github.com/Puniru01/frankl-4042}{Paper and data}.
+\bibitem{tenth} richcfno1, \emph{A one-third link bound and a density threshold for Frankl's conjecture}, Formal Math Studies, 2026. \href{https://github.com/richcfno1/formal-math-studies/blob/1380a1a24219bd3ab957440bea20a5d80328a0fe/studies/union-closed-cube-density/writeup/main.md}{Study} and \href{https://github.com/richcfno1/formal-math-studies/blob/1380a1a24219bd3ab957440bea20a5d80328a0fe/studies/union-closed-cube-density/writeup/proof-guide.md}{proof guide} at commit 1380a1a.
+\bibitem{Wan} Y. Wan, \emph{Abundant elements in dense union-closed families}, preprint. \href{https://yepengwan.com/research/abundant-elements-in-dense-union-closed-families.pdf}{Author's copy}.
+\bibitem{Wang} K. Wang, \emph{A frequency bound above $0.4043$ for union-closed families}, preprint, 22 December 2026. \href{https://doi.org/10.5281/zenodo.25507434}{doi:10.5281/zenodo.25507434}.
+\end{thebibliography}
+\end{document}

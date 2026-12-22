@@ -1,0 +1,52 @@
+@theorem1 : ∀ {α : Type u_1} [inst : DecidableEq α] [inst_1 : Fintype α], Theorem1 α
+@corollary2 : ∀ {α : Type u_1} [inst : DecidableEq α] [inst_1 : Fintype α], Corollary2 α
+@corollary3 : ∀ {α : Type u_1} [inst : DecidableEq α] [inst_1 : Fintype α], Corollary3 α
+def UnionClosedSixteenth.Theorem1.{u_2} : (α : Type u_2) → [DecidableEq α] → [Fintype α] → Prop :=
+fun α [DecidableEq α] [Fintype α] =>
+  ∀ (F : Finset (Finset α)),
+    F.Nonempty →
+      UnionClosedSixteenth.UnionClosed F →
+        UnionClosedSixteenth.AtMostHalf F →
+          2 ^ UnionClosedSixteenth.distinctPoints F / 16 ≤ ↑F.card →
+            ∃ P, UnionClosedSixteenth.IsBlocks P ∧ F = UnionClosedSixteenth.unionsOf P
+def UnionClosedSixteenth.Corollary2.{u_2} : (α : Type u_2) → [DecidableEq α] → [Fintype α] → Prop :=
+fun α [DecidableEq α] [Fintype α] =>
+  ∀ (F : Finset (Finset α)),
+    (F.Nonempty ∧
+          UnionClosedSixteenth.UnionClosed F ∧
+            UnionClosedSixteenth.AtMostHalf F ∧ 1 / 16 ≤ ↑F.card / 2 ^ Fintype.card α ↔
+        ∃ P, UnionClosedSixteenth.IsBlocks P ∧ F = UnionClosedSixteenth.unionsOf P ∧ Fintype.card α ≤ P.card + 4) ∧
+      (F.Nonempty ∧
+          UnionClosedSixteenth.UnionClosed F ∧
+            UnionClosedSixteenth.AtMostHalf F ∧ ↑F.card / 2 ^ Fintype.card α = 1 / 16 ↔
+        ∃ P, UnionClosedSixteenth.IsBlocks P ∧ F = UnionClosedSixteenth.unionsOf P ∧ Fintype.card α = P.card + 4)
+def UnionClosedSixteenth.Corollary3.{u_2} : (α : Type u_2) → [DecidableEq α] → [Fintype α] → Prop :=
+fun α [DecidableEq α] [Fintype α] =>
+  ∀ (F : Finset (Finset α)),
+    UnionClosedSixteenth.UnionClosed F →
+      1 / 16 ≤ ↑F.card / 2 ^ Fintype.card α →
+        ((∃ A ∈ F, A.Nonempty) → ∃ x, F.card ≤ 2 * (UnionClosedSixteenth.containing F x).card) ∧
+          ((∀ (x : α), (UnionClosedSixteenth.containing F x).Nonempty) →
+            Function.Injective (UnionClosedSixteenth.containing F) →
+              F ≠ Finset.univ → ∃ x, F.card < 2 * (UnionClosedSixteenth.containing F x).card)
+def UnionClosedSixteenth.UnionClosed.{u_1} : {α : Type u_1} → [DecidableEq α] → Finset (Finset α) → Prop :=
+fun {α} [DecidableEq α] F => ∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F
+def UnionClosedSixteenth.containing.{u_1} : {α : Type u_1} →
+  [DecidableEq α] → Finset (Finset α) → α → Finset (Finset α) :=
+fun {α} [DecidableEq α] F x => {A ∈ F | x ∈ A}
+def UnionClosedSixteenth.AtMostHalf.{u_1} : {α : Type u_1} → [DecidableEq α] → Finset (Finset α) → Prop :=
+fun {α} [DecidableEq α] F => ∀ (x : α), 2 * (UnionClosedSixteenth.containing F x).card ≤ F.card
+def UnionClosedSixteenth.distinctPoints.{u_1} : {α : Type u_1} →
+  [DecidableEq α] → [Fintype α] → Finset (Finset α) → ℕ :=
+fun {α} [DecidableEq α] [Fintype α] F =>
+  {C ∈ Finset.image (UnionClosedSixteenth.containing F) Finset.univ | C.Nonempty}.card
+def UnionClosedSixteenth.IsBlocks.{u_1} : {α : Type u_1} → Finset (Finset α) → Prop :=
+fun {α} P => (∀ X ∈ P, X.Nonempty) ∧ ∀ X ∈ P, ∀ Y ∈ P, X ≠ Y → Disjoint X Y
+def UnionClosedSixteenth.unionsOf.{u_1} : {α : Type u_1} → [DecidableEq α] → Finset (Finset α) → Finset (Finset α) :=
+fun {α} [DecidableEq α] P => Finset.image (fun Q => Q.biUnion id) P.powerset
+'UnionClosedSixteenth.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnionClosedSixteenth.corollary2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnionClosedSixteenth.corollary3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sixteenth.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sixteenth.redistribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sixteenth.layer_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
